@@ -1,0 +1,17 @@
+[Unit]
+Description=TonyPi robot on Quectel Pi M2
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+SupplementaryGroups=dialout video
+WorkingDirectory=/home/pi/TonyPi
+ExecStart=/home/pi/TonyPi/run-tonypi.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

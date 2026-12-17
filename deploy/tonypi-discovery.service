@@ -1,0 +1,15 @@
+[Unit]
+Description=TonyPi WonderPi device discovery
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+ExecStart=/home/pi/TonyPi/.venv/bin/python -u /home/pi/TonyPi/wonderpi_discovery.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
